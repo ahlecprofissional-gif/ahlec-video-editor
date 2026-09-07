@@ -513,6 +513,90 @@
 })();
 
 /* ============================================================
+   CALCULADORA DE PACK PERSONALIZADO
+============================================================ */
+(function () {
+    const card = document.querySelector('.calculator-card');
+    if (!card) return;
+
+    const steppers = Array.from(card.querySelectorAll('.calculator-stepper'));
+    const radioGroups = Array.from(card.querySelectorAll('.calculator-options'));
+    const totalAmountEl = document.getElementById('calculator-total-amount');
+    const ctaLink = document.getElementById('calculator-cta');
+
+    function getSelectedRadio(group) {
+        return group.querySelector('input[type="radio"]:checked');
+    }
+
+    function calculateTotal() {
+        let total = 0;
+        const lines = [];
+
+        steppers.forEach(stepper => {
+            const price = parseInt(stepper.dataset.price, 10) || 0;
+            const valueEl = stepper.querySelector('.stepper-value');
+            const qty = parseInt(valueEl.textContent, 10) || 0;
+            if (qty > 0) {
+                total += price * qty;
+                const name = stepper.closest('.calculator-item').querySelector('.calculator-item-name').textContent;
+                lines.push(`${qty}x ${name}`);
+            }
+        });
+
+        radioGroups.forEach(group => {
+            const selected = getSelectedRadio(group);
+            if (!selected) return;
+            const value = parseInt(selected.value, 10) || 0;
+            total += value;
+            if (value > 0) lines.push(selected.dataset.label);
+        });
+
+        totalAmountEl.textContent = total;
+
+        if (ctaLink) {
+            const intro = lines.length
+                ? `Olá Ahlec, quero montar este pack personalizado:\n- ${lines.join('\n- ')}\n\nInvestimento estimado: ${total}€/mês.`
+                : `Olá Ahlec, gostava de montar um pack personalizado.`;
+            ctaLink.href = `https://wa.me/351965373520?text=${encodeURIComponent(intro)}`;
+        }
+    }
+
+    steppers.forEach(stepper => {
+        const valueEl = stepper.querySelector('.stepper-value');
+        const decreaseBtn = stepper.querySelector('[data-action="decrease"]');
+        const increaseBtn = stepper.querySelector('[data-action="increase"]');
+        const item = stepper.closest('.calculator-item');
+
+        function syncZeroState() {
+            const qty = parseInt(valueEl.textContent, 10) || 0;
+            if (item) item.classList.toggle('has-value', qty > 0);
+        }
+
+        decreaseBtn.addEventListener('click', () => {
+            const qty = Math.max(0, (parseInt(valueEl.textContent, 10) || 0) - 1);
+            valueEl.textContent = qty;
+            syncZeroState();
+            calculateTotal();
+        });
+
+        increaseBtn.addEventListener('click', () => {
+            const qty = Math.min(99, (parseInt(valueEl.textContent, 10) || 0) + 1);
+            valueEl.textContent = qty;
+            syncZeroState();
+            calculateTotal();
+        });
+    });
+
+    radioGroups.forEach(group => {
+        group.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change', calculateTotal);
+        });
+    });
+
+    calculateTotal();
+})();
+
+/* ============================================================
    SMOOTH SCROLL para links âncora
 ============================================================ */
 (function () {

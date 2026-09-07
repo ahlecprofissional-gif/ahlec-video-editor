@@ -465,73 +465,145 @@
 </section>
 
 <!-- ============================================================
-     8. PREÇOS — Essencial | Elite (centro) | Pro
+     8. PREÇOS — Pack Personalizado (calculadora interativa)
 ============================================================ -->
 <section class="pricing-section" id="precos">
     <div class="pricing-container">
         <div class="pricing-header">
             <span class="pricing-label">Investimento</span>
-            <h2 class="pricing-title">Escolhe o Teu Plano</h2>
-            <p class="pricing-subtitle">Pacotes mensais com entregas semanais garantidas. Sem contratos de permanência — cancela quando quiseres.</p>
+            <h2 class="pricing-title">Cria o Teu Pack Personalizado</h2>
+            <p class="pricing-subtitle">Escolhe exatamente o que precisas. O preço é calculado automaticamente, sem surpresas.</p>
+            <p class="pricing-onboarding-note">Todos os packs incluem uma reunião de onboarding para definir a tua identidade visual única.</p>
         </div>
-        <div class="pricing-grid">
-            <!-- Essencial -->
-            <div class="pricing-card">
-                <div class="pricing-card-header">
-                    <div class="pricing-icon"><svg viewBox="0 0 24 24"><path d="M21 16V8C21 6.9 20.1 6 19 6H5C3.9 6 3 6.9 3 8V16C3 17.1 3.9 18 5 18H19C20.1 18 21 17.1 21 16Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 10H21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-                    <h3 class="pricing-name">Essencial</h3>
-                    <div class="pricing-price"><span class="pricing-amount">397</span><span class="pricing-currency">€</span><span class="pricing-period">/ mês</span></div>
+
+        <div class="calculator-card">
+            <!-- 1. Vídeos -->
+            <div class="calculator-group">
+                <h3 class="calculator-group-title"><span class="calculator-group-number">1</span>Vídeos por Mês</h3>
+                <div class="calculator-items">
+                    <div class="calculator-item">
+                        <div class="calculator-item-info">
+                            <span class="calculator-item-name">Reels Simples</span>
+                            <span class="calculator-item-price">35€ / vídeo</span>
+                        </div>
+                        <div class="calculator-stepper" data-price="35" data-target="reels-simples">
+                            <button type="button" class="stepper-btn" data-action="decrease" aria-label="Diminuir quantidade">−</button>
+                            <span class="stepper-value" id="qty-reels-simples">0</span>
+                            <button type="button" class="stepper-btn" data-action="increase" aria-label="Aumentar quantidade">+</button>
+                        </div>
+                    </div>
+                    <div class="calculator-item">
+                        <div class="calculator-item-info">
+                            <span class="calculator-item-name">Reels Premium</span>
+                            <span class="calculator-item-price">70€ / vídeo</span>
+                        </div>
+                        <div class="calculator-stepper" data-price="70" data-target="reels-premium">
+                            <button type="button" class="stepper-btn" data-action="decrease" aria-label="Diminuir quantidade">−</button>
+                            <span class="stepper-value" id="qty-reels-premium">0</span>
+                            <button type="button" class="stepper-btn" data-action="increase" aria-label="Aumentar quantidade">+</button>
+                        </div>
+                    </div>
+                    <div class="calculator-item">
+                        <div class="calculator-item-info">
+                            <span class="calculator-item-name">Vídeos Longos</span>
+                            <span class="calculator-item-price">150€ / vídeo <em>(formato YouTube, 4–20 min)</em></span>
+                        </div>
+                        <div class="calculator-stepper" data-price="150" data-target="videos-longos">
+                            <button type="button" class="stepper-btn" data-action="decrease" aria-label="Diminuir quantidade">−</button>
+                            <span class="stepper-value" id="qty-videos-longos">0</span>
+                            <button type="button" class="stepper-btn" data-action="increase" aria-label="Aumentar quantidade">+</button>
+                        </div>
+                    </div>
+                    <div class="calculator-item">
+                        <div class="calculator-item-info">
+                            <span class="calculator-item-name">Podcasts</span>
+                            <span class="calculator-item-price">250€ / episódio</span>
+                        </div>
+                        <div class="calculator-stepper" data-price="250" data-target="podcasts">
+                            <button type="button" class="stepper-btn" data-action="decrease" aria-label="Diminuir quantidade">−</button>
+                            <span class="stepper-value" id="qty-podcasts">0</span>
+                            <button type="button" class="stepper-btn" data-action="increase" aria-label="Aumentar quantidade">+</button>
+                        </div>
+                    </div>
                 </div>
-                <ul class="pricing-features">
-                    <li><div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M20 6L9 17L4 12" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Identidade visual única</span></li>
-                    <li><div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M20 6L9 17L4 12" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span><strong>3 vídeos/semana</strong> (12 vídeos/mês)</span></li>
-                    <li><div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M20 6L9 17L4 12" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>1 ronda de revisões por vídeo</span></li>
-                    <li><div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M20 6L9 17L4 12" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Comunicação Rápida e Transparente</span></li>
-                    <li><div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M20 6L9 17L4 12" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Entregas rápidas com fluxo consistente</span></li>
-                </ul>
-                <a href="https://wa.me/351965373520?text=Ol%C3%A1%20Ahlec%2C%20estou%20interessado%20no%20Pacote%20Essencial%20(397%E2%82%AC%2Fm%C3%AAs)." target="_blank" rel="noopener noreferrer" class="pricing-cta">Escolher Essencial</a>
             </div>
-            <!-- Elite (CENTRO / FEATURED) -->
-            <div class="pricing-card featured">
-                <div class="pricing-badge"><div class="badge-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg></div><span>Mais Popular</span></div>
-                <div class="pricing-card-header">
-                    <div class="pricing-icon"><svg viewBox="0 0 24 24"><path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-                    <h3 class="pricing-name">Elite</h3>
-                    <div class="pricing-price"><span class="pricing-amount">1297</span><span class="pricing-currency">€</span><span class="pricing-period">/ mês</span></div>
+
+            <!-- 2. Reuniões -->
+            <div class="calculator-group">
+                <h3 class="calculator-group-title"><span class="calculator-group-number">2</span>Reuniões de Acompanhamento</h3>
+                <div class="calculator-options" data-group="reuniao">
+                    <label class="calculator-option">
+                        <input type="radio" name="reuniao" value="0" data-label="Sem reuniões" checked>
+                        <span class="calculator-option-radio"></span>
+                        <span class="calculator-option-text">
+                            <span class="calculator-option-name">Sem reuniões</span>
+                        </span>
+                        <span class="calculator-option-price">+0€</span>
+                    </label>
+                    <label class="calculator-option">
+                        <input type="radio" name="reuniao" value="20" data-label="Reunião mensal">
+                        <span class="calculator-option-radio"></span>
+                        <span class="calculator-option-text">
+                            <span class="calculator-option-name">Mensal</span>
+                        </span>
+                        <span class="calculator-option-price">+20€</span>
+                    </label>
+                    <label class="calculator-option">
+                        <input type="radio" name="reuniao" value="50" data-label="Reunião semanal">
+                        <span class="calculator-option-radio"></span>
+                        <span class="calculator-option-text">
+                            <span class="calculator-option-name">Semanal</span>
+                        </span>
+                        <span class="calculator-option-price">+50€</span>
+                    </label>
                 </div>
-                <ul class="pricing-features">
-                    <li><div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M20 6L9 17L4 12" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Identidade visual única</span></li>
-                    <li><div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M20 6L9 17L4 12" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span><strong>5 vídeos/semana</strong> (20 vídeos/mês)</span></li>
-                    <li><div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M20 6L9 17L4 12" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span><strong>4 Reels Premium</strong> com edição avançada</span></li>
-                    <li><div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M20 6L9 17L4 12" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>3 rondas de revisões por vídeo</span></li>
-                    <li><div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M20 6L9 17L4 12" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Reunião semanal para análise de estatísticas</span></li>
-                    <li><div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M20 6L9 17L4 12" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Acesso total à minha especialização</span></li>
-                    <li><div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M20 6L9 17L4 12" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Comunicação Rápida e Transparente</span></li>
-                    <li><div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M20 6L9 17L4 12" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Entrega prioritária e fluxo consistente</span></li>
-                </ul>
-                <a href="https://wa.me/351965373520?text=Ol%C3%A1%20Ahlec%2C%20quero%20o%20Pacote%20Elite%20(1297%E2%82%AC%2Fm%C3%AAs)." target="_blank" rel="noopener noreferrer" class="pricing-cta">Escolher Elite</a>
             </div>
-            <!-- Pro -->
-            <div class="pricing-card">
-                <div class="pricing-card-header">
-                    <div class="pricing-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 17L12 22L22 17M2 12L12 17L22 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-                    <h3 class="pricing-name">Pro</h3>
-                    <div class="pricing-price"><span class="pricing-amount">597</span><span class="pricing-currency">€</span><span class="pricing-period">/ mês</span></div>
+
+            <!-- 3. Planeamento de Conteúdo -->
+            <div class="calculator-group">
+                <h3 class="calculator-group-title"><span class="calculator-group-number">3</span>Planeamento de Conteúdo</h3>
+                <div class="calculator-options" data-group="planeamento">
+                    <label class="calculator-option">
+                        <input type="radio" name="planeamento" value="0" data-label="Sem planeamento de conteúdo" checked>
+                        <span class="calculator-option-radio"></span>
+                        <span class="calculator-option-text">
+                            <span class="calculator-option-name">Nenhum</span>
+                        </span>
+                        <span class="calculator-option-price">+0€</span>
+                    </label>
+                    <label class="calculator-option">
+                        <input type="radio" name="planeamento" value="50" data-label="Planeamento básico (ideias)">
+                        <span class="calculator-option-radio"></span>
+                        <span class="calculator-option-text">
+                            <span class="calculator-option-name">Básico</span>
+                            <span class="calculator-option-desc">Apenas ideias de conteúdo</span>
+                        </span>
+                        <span class="calculator-option-price">+50€</span>
+                    </label>
+                    <label class="calculator-option">
+                        <input type="radio" name="planeamento" value="150" data-label="Planeamento avançado (guiões e agendamento)">
+                        <span class="calculator-option-radio"></span>
+                        <span class="calculator-option-text">
+                            <span class="calculator-option-name">Avançado</span>
+                            <span class="calculator-option-desc">Escrita de guiões, agendamento de publicações e mais</span>
+                        </span>
+                        <span class="calculator-option-price">+150€</span>
+                    </label>
                 </div>
-                <ul class="pricing-features">
-                    <li><div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M20 6L9 17L4 12" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Identidade visual única</span></li>
-                    <li><div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M20 6L9 17L4 12" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span><strong>5 vídeos/semana</strong> (20 vídeos/mês)</span></li>
-                    <li><div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M20 6L9 17L4 12" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>2 rondas de revisões por vídeo</span></li>
-                    <li><div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M20 6L9 17L4 12" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Reunião mensal para análise de estatísticas</span></li>
-                    <li><div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M20 6L9 17L4 12" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Comunicação Rápida e Transparente</span></li>
-                    <li><div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M20 6L9 17L4 12" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Entregas rápidas com fluxo consistente</span></li>
-                </ul>
-                <a href="https://wa.me/351965373520?text=Ol%C3%A1%20Ahlec%2C%20estou%20interessado%20no%20Pacote%20Pro%20(597%E2%82%AC%2Fm%C3%AAs)." target="_blank" rel="noopener noreferrer" class="pricing-cta">Escolher Pro</a>
             </div>
-            <!-- Footer largura total -->
-            <div class="pricing-footer">
-                <p class="pricing-footer-text"><strong>Todos os planos incluem Estratégia e Planeamento de conteúdo Personalizado</strong>. Sem contratos de permanência — cancela quando quiseres.</p>
+
+            <!-- Resumo / Total -->
+            <div class="calculator-summary">
+                <div class="calculator-total">
+                    <span class="calculator-total-label">Investimento Mensal Estimado</span>
+                    <div class="pricing-price"><span class="pricing-amount" id="calculator-total-amount">0</span><span class="pricing-currency">€</span><span class="pricing-period">/ mês</span></div>
+                </div>
+                <a href="https://wa.me/351965373520" id="calculator-cta" target="_blank" rel="noopener noreferrer" class="pricing-cta">Pedir o Meu Pack Personalizado</a>
             </div>
+        </div>
+
+        <div class="pricing-footer">
+            <p class="pricing-footer-text"><strong>Todos os packs incluem edição profissional e comunicação direta</strong>. Sem contratos de permanência — cancela quando quiseres.</p>
         </div>
     </div>
 </section>
