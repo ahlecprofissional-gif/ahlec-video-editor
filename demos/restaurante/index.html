@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Varanda do Tejo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Figtree:wght@400;500;600&display=swap">
+<style>
+  /* Layout: one long page, azulejo-blue on bone white, a single column with a wide menu grid. */
+  :root {
+    --bg: #f6f3ec;
+    --bg-2: #ebe6da;
+    --fg: #1c2230;
+    --muted: #5d6475;
+    --blue: #1f4a8a;
+    --blue-ink: #16365f;
+    --gold: #b8862b;
+    --line: #d8d2c3;
+    --card: #ffffff;
+    --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141a24; --bg-2: #1b2330; --fg: #ece7dc; --muted: #a9b0c0;
+      --blue: #7fa7e4; --blue-ink: #a9c4f0; --gold: #d8a84a; --line: #2c3545; --card: #1b2330;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141a24; --bg-2: #1b2330; --fg: #ece7dc; --muted: #a9b0c0;
+    --blue: #7fa7e4; --blue-ink: #a9c4f0; --gold: #d8a84a; --line: #2c3545; --card: #1b2330;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    background: var(--bg); color: var(--fg);
+    font-family: var(--font-body); font-size: 17px; line-height: 1.6;
+  }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.05; margin: 0; text-wrap: balance; }
+  p { margin: 0; }
+  a { color: var(--blue-ink); }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+  .wrap { width: min(1040px, 100%); margin-inline: auto; padding-inline: 20px; }
+  .eyebrow { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+
+  /* Nav */
+  .nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+  .brand { font-family: var(--font-display); font-size: 24px; font-weight: 600; text-decoration: none; color: var(--fg); }
+  .nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 22px; }
+  .nav li a { text-decoration: none; font-size: 15px; font-weight: 500; color: var(--fg); }
+  .nav li a:hover { color: var(--blue); }
+  @media (max-width: 560px) { .nav ul { display: none; } }
+
+  .btn { display: inline-block; padding: 12px 22px; border-radius: 999px; background: var(--blue); color: #fff; font-weight: 600; text-decoration: none; border: 0; cursor: pointer; font: inherit; font-weight: 600; }
+  .btn:hover { background: var(--blue-ink); color: #fff; }
+  .btn.ghost { background: transparent; color: var(--blue-ink); border: 1.5px solid var(--blue); }
+  .btn.ghost:hover { background: var(--blue); color: #fff; }
+
+  /* Hero */
+  .hero { position: relative; overflow: hidden; background: var(--blue-ink); color: #fff; }
+  .hero .tiles { position: absolute; inset: 0; opacity: .18; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.5'%3E%3Ccircle cx='40' cy='40' r='22'/%3E%3Cpath d='M40 0v80M0 40h80'/%3E%3Cpath d='M40 18c8 8 14 14 22 22-8 8-14 14-22 22-8-8-14-14-22-22 8-8 14-14 22-22z'/%3E%3Ccircle cx='0' cy='0' r='10'/%3E%3Ccircle cx='80' cy='0' r='10'/%3E%3Ccircle cx='0' cy='80' r='10'/%3E%3Ccircle cx='80' cy='80' r='10'/%3E%3C/g%3E%3C/svg%3E"); }
+  .hero .wrap { position: relative; display: grid; gap: 22px; padding-block: 72px 80px; max-width: 760px; }
+  .hero .eyebrow { color: #e7c977; }
+  .hero h1 { font-size: clamp(44px, 8vw, 84px); font-weight: 500; }
+  .hero h1 em { font-style: italic; color: #e7c977; }
+  .hero p { font-size: 19px; max-width: 52ch; color: #dfe6f2; }
+  .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero .btn { background: #e7c977; color: #16365f; }
+  .hero .btn:hover { background: #fff; }
+  .hero .btn.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.6); }
+  .hero .btn.ghost:hover { background: rgba(255,255,255,.12); }
+
+  /* Sections */
+  section { padding-block: 72px; }
+  section + section { border-top: 1px solid var(--line); }
+  .head { display: grid; gap: 10px; margin-bottom: 36px; }
+  .head h2 { font-size: clamp(34px, 5vw, 52px); }
+  .head p { color: var(--muted); max-width: 60ch; }
+
+  .about { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+  .about p + p { margin-top: 14px; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--card); }
+  .facts div { padding: 22px 18px; display: grid; gap: 4px; }
+  .facts div + div { border-left: 1px solid var(--line); }
+  .facts strong { font-family: var(--font-display); font-size: 36px; font-weight: 600; color: var(--blue); line-height: 1; font-variant-numeric: tabular-nums; }
+  .facts span { font-size: 13px; color: var(--muted); }
+  @media (max-width: 760px) { .about { grid-template-columns: 1fr; } }
+  @media (max-width: 460px) { .facts { grid-template-columns: 1fr; } .facts div + div { border-left: 0; border-top: 1px solid var(--line); } }
+
+  /* Menu */
+  .menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 40px 56px; }
+  .menu h3 { font-size: 28px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px solid var(--gold); display: inline-block; }
+  .menu ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+  .menu li { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: baseline; }
+  .menu .dish { font-weight: 600; }
+  .menu .price { font-family: var(--font-display); font-size: 22px; color: var(--blue); font-variant-numeric: tabular-nums; }
+  .menu .desc { grid-column: 1 / -1; color: var(--muted); font-size: 15px; }
+  .menu .tag { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); margin-left: 8px; font-weight: 600; }
+
+  /* Info */
+  .info { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px; display: grid; gap: 10px; align-content: start; }
+  .card h3 { font-size: 26px; }
+  .card table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  .card td { padding: 4px 0; }
+  .card td:last-child { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+  .card .closed { color: var(--gold); }
+
+  /* Reservation */
+  .reserve { background: var(--bg-2); }
+  .reserve .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  @media (max-width: 760px) { .reserve .wrap { grid-template-columns: 1fr; } }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  form label { display: grid; gap: 6px; font-size: 14px; font-weight: 500; }
+  form label.full { grid-column: 1 / -1; }
+  form input, form select { font: inherit; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--fg); width: 100%; min-width: 0; }
+  form .btn { grid-column: 1 / -1; justify-self: start; }
+  @media (max-width: 460px) { form { grid-template-columns: 1fr; } }
+  .toast { display: grid; gap: 6px; padding: 18px 20px; border-radius: 12px; background: var(--card); border: 1px solid var(--gold); grid-column: 1 / -1; }
+  .toast strong { font-family: var(--font-display); font-size: 24px; }
+
+  footer { padding-block: 36px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="#topo">A Varanda do Tejo</a>
+    <ul>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#ementa">Ementa</a></li>
+      <li><a href="#info">Horário</a></li>
+      <li><a href="#reservar">Reservar</a></li>
+    </ul>
+    <a class="btn" href="#reservar">Reservar mesa</a>
+  </div>
+</nav>
+
+<header class="hero" id="topo">
+  <div class="tiles" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">Restaurante · Alfama, Lisboa</p>
+    <h1>Cozinha portuguesa<br>com vista para o <em>rio</em>.</h1>
+    <p>Peixe fresco da lota, pratos de tacho feitos devagar e uma varanda onde o pôr do sol sobre o Tejo faz parte da ementa.</p>
+    <div class="actions">
+      <a class="btn" href="#reservar">Reservar mesa</a>
+      <a class="btn ghost" href="#ementa">Ver ementa</a>
+    </div>
+  </div>
+</header>
+
+<section id="sobre">
+  <div class="wrap about">
+    <div>
+      <div class="head">
+        <p class="eyebrow">A nossa história</p>
+        <h2>Uma casa de família desde 1987.</h2>
+      </div>
+      <p>Começou como uma tasca de oito mesas aberta pela avó Lurdes. Hoje continuamos a usar as receitas dela, o peixe chega todas as manhãs da lota de Sesimbra e o pão é cozido no forno a lenha do quintal.</p>
+      <p>Trabalhamos com pequenos produtores do Ribatejo e do Alentejo, e a carta de vinhos é escolhida garrafa a garrafa pela Inês, a nossa escanção.</p>
+    </div>
+    <div class="facts">
+      <div><strong>38</strong><span>anos de casa</span></div>
+      <div><strong>42</strong><span>lugares na varanda</span></div>
+      <div><strong>120</strong><span>referências de vinho</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="ementa">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Ementa</p>
+      <h2>O que se come hoje.</h2>
+      <p>A ementa muda com a lota e com a época. Os preços incluem IVA. Pergunte pelo prato do dia.</p>
+    </div>
+    <div class="menu">
+      <div>
+        <h3>Entradas</h3>
+        <ul>
+          <li><span class="dish">Pão de forno a lenha, manteiga de sardinha</span><span class="price">4,50 €</span></li>
+          <li><span class="dish">Amêijoas à Bulhão Pato</span><span class="price">14 €</span><span class="desc">Alho, coentros, vinho branco e limão.</span></li>
+          <li><span class="dish">Peixinhos da horta</span><span class="price">7 €</span><span class="desc">Feijão-verde em polme leve, maionese de alho assado.</span></li>
+          <li><span class="dish">Queijo de Azeitão com marmelada</span><span class="price">8 €</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Do mar</h3>
+        <ul>
+          <li><span class="dish">Arroz de tamboril e gambas <span class="tag">2 pessoas</span></span><span class="price">42 €</span><span class="desc">Malandrinho, com coentros e malagueta.</span></li>
+          <li><span class="dish">Polvo à lagareiro</span><span class="price">24 €</span><span class="desc">Batata a murro, azeite virgem e alho.</span></li>
+          <li><span class="dish">Robalo grelhado da lota</span><span class="price">26 €</span><span class="desc">Com legumes salteados e molho de manteiga e limão.</span></li>
+          <li><span class="dish">Bacalhau à Brás da avó Lurdes</span><span class="price">19 €</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Da terra</h3>
+        <ul>
+          <li><span class="dish">Secretos de porco preto</span><span class="price">22 €</span><span class="desc">Migas de espargos e laranja do Algarve.</span></li>
+          <li><span class="dish">Arroz de pato no forno</span><span class="price">18 €</span><span class="desc">Com chouriço e crosta tostada.</span></li>
+          <li><span class="dish">Cogumelos salteados com grão <span class="tag">Vegetariano</span></span><span class="price">16 €</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Doces</h3>
+        <ul>
+          <li><span class="dish">Pastel de nata quente com canela</span><span class="price">3 €</span></li>
+          <li><span class="dish">Pudim Abade de Priscos</span><span class="price">6 €</span></li>
+          <li><span class="dish">Sericaia com ameixa de Elvas</span><span class="price">6,50 €</span></li>
+          <li><span class="dish">Copo de Moscatel de Setúbal</span><span class="price">5 €</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="info">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Visite-nos</p>
+      <h2>Horário e localização.</h2>
+    </div>
+    <div class="info">
+      <div class="card">
+        <h3>Horário</h3>
+        <table>
+          <tr><td>Terça a quinta</td><td>12:00–15:00 · 19:00–23:00</td></tr>
+          <tr><td>Sexta e sábado</td><td>12:00–15:00 · 19:00–00:00</td></tr>
+          <tr><td>Domingo</td><td>12:00–16:00</td></tr>
+          <tr><td>Segunda</td><td class="closed">Encerrado</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3>Morada</h3>
+        <p>Rua de São Pedro, 48<br>1100-521 Lisboa</p>
+        <p style="color: var(--muted); font-size: 15px;">A 4 minutos a pé do Miradouro de Santa Luzia. Elétrico 28, paragem Largo das Portas do Sol.</p>
+      </div>
+      <div class="card">
+        <h3>Contactos</h3>
+        <p>Telefone: <span id="tel">+351 21 886 04 20</span></p>
+        <p>Email: <span id="email">ola@avarandadotejo.pt</span></p>
+        <p style="color: var(--muted); font-size: 15px;">Grupos a partir de 8 pessoas só por telefone.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reservar" class="reserve">
+  <div class="wrap">
+    <div class="head" style="margin-bottom: 0;">
+      <p class="eyebrow">Reservas</p>
+      <h2>Guarde a sua mesa.</h2>
+      <p>Confirmamos por SMS em menos de uma hora. Para a varanda, aconselhamos reservar com dois dias de antecedência.</p>
+    </div>
+    <form id="form-reserva" novalidate>
+      <label>Nome<input id="nome" name="nome" type="text" required placeholder="O seu nome"></label>
+      <label>Telemóvel<input id="telemovel" name="telemovel" type="tel" required placeholder="9xx xxx xxx"></label>
+      <label>Data<input id="data" name="data" type="date" required></label>
+      <label>Hora
+        <select id="hora" name="hora" required>
+          <option value="">Escolher</option>
+          <option>12:30</option><option>13:00</option><option>13:30</option><option>14:00</option>
+          <option>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option><option>21:30</option>
+        </select>
+      </label>
+      <label>Pessoas
+        <select id="pessoas" name="pessoas">
+          <option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option>
+        </select>
+      </label>
+      <label>Zona
+        <select id="zona" name="zona">
+          <option>Varanda</option><option>Sala interior</option><option>Tanto faz</option>
+        </select>
+      </label>
+      <button class="btn" type="submit">Pedir reserva</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 A Varanda do Tejo · Site de demonstração</span>
+    <span>Alfama, Lisboa</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var form = document.getElementById('form-reserva');
+    var data = document.getElementById('data');
+    try { data.min = new Date().toISOString().slice(0, 10); } catch (e) {}
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var nome = document.getElementById('nome').value.trim();
+      var tel = document.getElementById('telemovel').value.trim();
+      var dia = data.value;
+      var hora = document.getElementById('hora').value;
+      if (!nome || !tel || !dia || !hora) {
+        showToast('Falta preencher', 'Precisamos do nome, telemóvel, data e hora para guardar a mesa.');
+        return;
+      }
+      var pessoas = document.getElementById('pessoas').value;
+      var zona = document.getElementById('zona').value.toLowerCase();
+      var partes = dia.split('-');
+      var bonito = partes[2] + '/' + partes[1] + '/' + partes[0];
+      showToast('Pedido recebido, ' + nome + '!',
+        'Mesa para ' + pessoas + ' no dia ' + bonito + ' às ' + hora + ' (' + zona + '). Confirmamos por SMS para ' + tel + '. Isto é uma demonstração: nenhuma reserva foi realmente feita.');
+    });
+    function showToast(titulo, texto) {
+      var old = document.getElementById('toast');
+      if (old) old.remove();
+      var box = document.createElement('div');
+      box.className = 'toast'; box.id = 'toast'; box.setAttribute('role', 'status');
+      var h = document.createElement('strong'); h.textContent = titulo;
+      var p = document.createElement('p'); p.textContent = texto;
+      box.appendChild(h); box.appendChild(p);
+      form.appendChild(box);
+    }
+  })();
+</script>
+</body>
+</html>
