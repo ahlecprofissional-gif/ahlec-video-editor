@@ -39,17 +39,27 @@
     <div class="header-container">
         <a href="#hero" class="header-logo">Ahlec <span class="header-logo-highlight">Laia</span></a>
         <nav class="header-nav">
+            <div class="lang-switch" role="group" aria-label="Idioma / Language">
+                <button type="button" class="lang-switch-btn" data-lang="pt">PT</button>
+                <button type="button" class="lang-switch-btn" data-lang="en">EN</button>
+            </div>
             <a href="#portfolio"     class="header-nav-link">Portfólio</a>
             <a href="#metodologia"   class="header-nav-link">Metodologia</a>
             <a href="#precos"        class="header-nav-link">Preços</a>
             <a href="#sobre"         class="header-nav-link">Sobre Mim</a>
             <a href="#chamada"       class="header-nav-cta">Chamada Gratuita</a>
         </nav>
-        <button class="hamburger" id="hamburgerBtn" aria-label="Menu" aria-expanded="false">
-            <span class="hamburger-line"></span>
-            <span class="hamburger-line"></span>
-            <span class="hamburger-line"></span>
-        </button>
+        <div class="header-mobile-actions">
+            <div class="lang-switch" role="group" aria-label="Idioma / Language">
+                <button type="button" class="lang-switch-btn" data-lang="pt">PT</button>
+                <button type="button" class="lang-switch-btn" data-lang="en">EN</button>
+            </div>
+            <button class="hamburger" id="hamburgerBtn" aria-label="Menu" aria-expanded="false">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+        </div>
     </div>
     <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
         <nav class="mobile-nav">
@@ -821,6 +831,7 @@
 <!-- Calendly -->
 <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
 <!-- JS -->
+<script src="i18n.js"></script>
 <script src="main.js"></script>
 </body>
 </html>

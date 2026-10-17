@@ -1,5 +1,9 @@
 'use strict';
 
+// Tradução (i18n.js); devolve o texto PT tal como está se o i18n não carregar
+const i18nT = s => (window.i18n ? window.i18n.t(s) : s);
+const isEN = () => !!(window.i18n && window.i18n.lang === 'en');
+
 /* ============================================================
    SCROLL PROGRESS BAR
 ============================================================ */
@@ -40,7 +44,7 @@
         dots.forEach((d, i) => d.classList.toggle('active', i === idx));
         if (popup && popupText) {
             const id = dots[idx] && dots[idx].getAttribute('data-section');
-            popupText.textContent = labels[id] || '';
+            popupText.textContent = labels[id] ? i18nT(labels[id]) : '';
             popup.classList.add('visible');
             clearTimeout(timer);
             timer = setTimeout(() => popup.classList.remove('visible'), 1600);
@@ -425,11 +429,11 @@
             if (autoEnabled) {
                 vel = -1.2;
                 if (svg) svg.innerHTML = '<path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/>';
-                if (span) span.textContent = 'Pausar Auto-Scroll';
+                if (span) span.textContent = i18nT('Pausar Auto-Scroll');
             } else {
                 vel = 0;
                 if (svg) svg.innerHTML = '<path d="M8 5v14l11-7z"/>';
-                if (span) span.textContent = 'Retomar Auto-Scroll';
+                if (span) span.textContent = i18nT('Retomar Auto-Scroll');
             }
         });
     }
@@ -554,9 +558,16 @@
         totalAmountEl.textContent = total;
 
         if (ctaLink) {
-            const intro = lines.length
-                ? `Olá Ahlec, quero montar este pack personalizado:\n- ${lines.join('\n- ')}\n\nInvestimento estimado: ${total}€/mês.`
-                : `Olá Ahlec, gostava de montar um pack personalizado.`;
+            let intro;
+            if (isEN()) {
+                intro = lines.length
+                    ? `Hi Ahlec, I'd like to put together this custom package:\n- ${lines.join('\n- ')}\n\nEstimated investment: €${total}/month.`
+                    : `Hi Ahlec, I'd like to put together a custom package.`;
+            } else {
+                intro = lines.length
+                    ? `Olá Ahlec, quero montar este pack personalizado:\n- ${lines.join('\n- ')}\n\nInvestimento estimado: ${total}€/mês.`
+                    : `Olá Ahlec, gostava de montar um pack personalizado.`;
+            }
             ctaLink.href = `https://wa.me/351965373520?text=${encodeURIComponent(intro)}`;
         }
     }
@@ -592,6 +603,9 @@
             radio.addEventListener('change', calculateTotal);
         });
     });
+
+    // Nomes dos itens e mensagem do WhatsApp acompanham o idioma
+    document.addEventListener('langchange', calculateTotal);
 
     calculateTotal();
 })();
